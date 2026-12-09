@@ -4,20 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checklist Auditoría de Transporte · LIPU - Stellantis</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <style>
 /* =================== CONFIGURACIÓN =================== */
 /* Pega la URL de tu Web App de Apps Script en la constante URL_SCRIPT (en el <script> de abajo) */
 :root{
-  --verde-900:#0b3d2a; --verde-700:#14613f; --verde-600:#1a7a4f; --verde-500:#22995f;
-  --verde-100:#e3f3ea; --verde-50:#f2faf5;
+  --verde-900:#0b2a4a; --verde-700:#14467a; --verde-600:#1a5fa3; --verde-500:#2277c9;
+  --verde-100:#e3edf9; --verde-50:#f2f7fd;
   --stell:#334155; --stell-100:#e8edf3;
   --rojo:#c62828; --rojo-100:#fde8e8; --ambar:#b26a00; --ambar-100:#fff3d6;
-  --gris-700:#3f4a45; --gris-500:#6b7772; --gris-300:#cfd8d3; --gris-100:#f1f4f2;
+  --gris-700:#3f4652; --gris-500:#6b7380; --gris-300:#d0d7e1; --gris-100:#f1f4f8;
   --radio:10px;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--gris-100);color:#1d2723;font-size:14px}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--gris-100);color:#1a2230;font-size:14px}
 .wrap{max-width:1180px;margin:0 auto;padding:16px 14px 120px}
 header.top{background:linear-gradient(120deg,var(--verde-900),var(--verde-600));color:#fff;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 header.top h1{margin:0;font-size:20px;letter-spacing:.4px}
@@ -55,7 +56,7 @@ textarea{resize:vertical;min-height:70px}
 
 /* ---------- Checklist ---------- */
 .legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px}
-.colhead{display:grid;grid-template-columns:minmax(170px,1.1fr) 1fr 1fr;gap:10px;padding:8px 16px;background:#fafcfb;border-bottom:1px solid var(--gris-100);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--gris-500)}
+.colhead{display:grid;grid-template-columns:minmax(170px,1.1fr) 1fr 1fr;gap:10px;padding:8px 16px;background:#fafbfd;border-bottom:1px solid var(--gris-100);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--gris-500)}
 .colhead .cl{color:var(--verde-700)} .colhead .cs{color:var(--stell)}
 .it{display:grid;grid-template-columns:minmax(170px,1.1fr) 1fr 1fr;gap:10px;padding:9px 16px;border-bottom:1px solid var(--gris-100);align-items:center}
 .it:last-child{border-bottom:0}
@@ -74,13 +75,13 @@ textarea{resize:vertical;min-height:70px}
 .sem{flex:none;font-size:10.5px;font-weight:700;border-radius:6px;padding:4px 6px;white-space:nowrap}
 .sem.c{background:var(--rojo-100);color:var(--rojo)} .sem.a{background:var(--ambar-100);color:var(--ambar)} .sem.b{background:var(--verde-100);color:var(--verde-700)}
 .it.nolipu .rv.L{outline:2px solid #f3b4b4}
-.mini{border:1px solid rgba(11,61,42,.25);background:#fff;color:var(--verde-900);font:inherit;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:7px;cursor:pointer;text-transform:none;letter-spacing:0}
+.mini{border:1px solid rgba(11,42,74,.25);background:#fff;color:var(--verde-900);font:inherit;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:7px;cursor:pointer;text-transform:none;letter-spacing:0}
 .mini.s{color:var(--stell);border-color:rgba(51,65,85,.3)}
 .na{font-size:12px;color:var(--gris-500);font-style:italic;padding:0 4px}
 
 /* Vista por revisor */
-body.v-L .rv.S, body.v-L .colhead .cs, body.v-L .mini.s{display:none}
-body.v-S .rv.L, body.v-S .colhead .cl, body.v-S .mini.l{display:none}
+body.v-L .rv.S, body.v-L .colhead .cs{display:none}
+body.v-S .rv.L, body.v-S .colhead .cl{display:none}
 body.v-L .it, body.v-L .colhead, body.v-S .it, body.v-S .colhead{grid-template-columns:minmax(150px,1fr) 1.4fr}
 
 /* Barra inferior */
@@ -96,7 +97,7 @@ body.v-L .it, body.v-L .colhead, body.v-S .it, body.v-S .colhead{grid-template-c
 .btn:disabled{opacity:.55;cursor:wait}
 
 /* Modal */
-.modal{position:fixed;inset:0;background:rgba(10,25,18,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(8,20,38,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.show{display:flex}
 .modal .box{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:22px;text-align:center}
 .modal h3{margin:6px 0 8px;color:var(--verde-900)}
@@ -104,9 +105,23 @@ body.v-L .it, body.v-L .colhead, body.v-S .it, body.v-S .colhead{grid-template-c
 .modal p{color:var(--gris-700);margin:6px 0 16px;line-height:1.45}
 .modal .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 
-/* Captura (imagen) */
-.capturing .no-cap{display:none!important}
-.capturing .bar{display:none}
+/* Pestañas y reportes */
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs button{flex:1;border:0;background:#fff;border-radius:10px;padding:11px;font:inherit;font-weight:700;color:var(--gris-700);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.tabs button.on{background:var(--verde-700);color:#fff}
+body.modo-rep .cap-form, body.modo-rep .bar{display:none}
+body:not(.modo-rep) #reportes{display:none}
+.busca{display:flex;gap:8px;flex-wrap:wrap}
+.busca input{flex:1 1 220px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;color:var(--gris-500);padding:8px;border-bottom:2px solid var(--gris-100)}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--gris-100);vertical-align:middle}
+.tbl tr:hover td{background:var(--verde-50)}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-weight:700;font-size:12px}
+.pill.ok{background:var(--verde-100);color:var(--verde-700)} .pill.mal{background:var(--rojo-100);color:var(--rojo)} .pill.med{background:var(--ambar-100);color:var(--ambar)}
+.tbl-wrap{overflow-x:auto}
+.vacio{padding:26px;text-align:center;color:var(--gris-500)}
+@media (max-width:760px){ .tbl .hm{display:none} }
 
 @media (max-width:760px){
   .colhead{display:none}
@@ -125,11 +140,25 @@ body.v-L .it, body.v-L .colhead, body.v-S .it, body.v-S .colhead{grid-template-c
 <header class="top">
   <div>
     <h1>CHECKLIST AUDITORÍA DE TRANSPORTE</h1>
-    <div class="sub">LIPU by TRAXION · Revisión Stellantis / CTM</div>
   </div>
   <div class="folio-box">Folio checklist<b id="folioTxt">Se asigna al registrar</b></div>
 </header>
 
+<nav class="tabs"><button type="button" class="on" data-tab="form">📝 Nuevo checklist</button><button type="button" data-tab="rep">📄 Descargar reportes</button></nav>
+
+<!-- REPORTES -->
+<section class="card" id="reportes">
+  <h2>Reportes registrados</h2>
+  <div class="body">
+    <div class="busca">
+      <input id="qUnidad" placeholder="Busca por ID de unidad o placa (vacío = últimos registros)">
+      <button class="btn pri" id="btnBuscar" type="button">Buscar</button>
+    </div>
+    <div class="tbl-wrap" id="resultados" style="margin-top:12px"><div class="vacio">Escribe la unidad y presiona Buscar.</div></div>
+  </div>
+</section>
+
+<div class="cap-form">
 <!-- DATOS -->
 <section class="card">
   <h2>Datos de la auditoría</h2>
@@ -203,13 +232,14 @@ body.v-L .it, body.v-L .colhead, body.v-S .it, body.v-S .colhead{grid-template-c
     </div>
   </div>
 </section>
+</div><!-- /cap-form -->
 </div>
 
 <div class="bar">
   <div class="in">
     <div class="prog" id="prog"></div>
     <button class="btn ghost" id="btnLimpiar" type="button">Limpiar</button>
-    <button class="btn sec" id="btnRegDesc" type="button">Registrar y descargar</button>
+    <button class="btn sec" id="btnRegDesc" type="button">Registrar y descargar PDF</button>
     <button class="btn pri" id="btnReg" type="button">Registrar</button>
   </div>
 </div>
@@ -269,10 +299,6 @@ function render(){
   $('secciones').innerHTML = SECCIONES.map((s,si)=>`
     <section class="card sec" data-si="${si}">
       <h2>${esc(s.n)}${s.llanta?' <span style="font-weight:600;text-transform:none;font-size:12px">· Crítico ≤3 mm, Atención 3–5 mm, Bien +5 mm</span>':''}
-        <span class="no-cap" style="display:flex;gap:6px">
-          <button type="button" class="mini l" data-all="L" data-si="${si}">✓ Todo Sí LIPU</button>
-          <button type="button" class="mini s" data-all="S" data-si="${si}">✓ Todo Sí Stellantis</button>
-        </span>
       </h2>
       <div class="colhead"><span>Punto</span><span class="cl">Información LIPU</span><span class="cs">Revisión Stellantis/CTM</span></div>
       ${s.items.map(it=>`<div class="it" id="it_${it.k}"><div class="nm">${it.nuevo?'<small>NUEVO ADITAMENTO</small>':''}${esc(it.t)}</div>${bloque(it,'L')}${bloque(it,'S')}</div>`).join('')}
@@ -302,12 +328,6 @@ function semaforo(v){ v=parseFloat(v); if(isNaN(v)) return ''; return v<=3?'Crí
 document.addEventListener('click',e=>{
   const b = e.target.closest('.sn button');
   if(b){ setSN(b.dataset.k,b.dataset.w,b.dataset.v); return; }
-  const all = e.target.closest('[data-all]');
-  if(all){
-    const w = all.dataset.all;
-    SECCIONES[all.dataset.si].items.forEach(it=>{ if(it[w]==='sn'||it[w]==='mm'){ R[it.k]=R[it.k]||{}; R[it.k][w]='SI'; pintarItem(it.k);} });
-    guardarBorrador(); progreso();
-  }
 });
 document.addEventListener('input',e=>{
   const el = e.target;
@@ -495,38 +515,167 @@ async function enviarOk(descargar){
       modal('❌','No se pudo registrar','Revisa tu conexión e intenta de nuevo. Tus respuestas siguen guardadas en este equipo.'); return; }
   }
   if(folio) $('folioTxt').textContent=folio;
-  if(descargar){ try{ await descargarImagen(folio); }catch(e){} }
+  if(descargar){ try{ const H=Object.fromEntries(payload.campos); H['Folio']=folio||'Sin folio'; await generarPDF(H, imagenDiagrama()); }catch(e){ console.error(e); } }
   btns.forEach(b=>b.disabled=false); $('btnReg').textContent=txt;
   modal('✅','Checklist registrado',
-    (folio?`Folio <b>${esc(folio)}</b>. `:'')+(okSeguro?'Las respuestas se guardaron en Google Sheets.':'Se envió al Google Sheet (no se pudo confirmar la respuesta; verifica en la hoja).')+(descargar?'<br>La imagen se descargó.':''),
+    (folio?`Folio <b>${esc(folio)}</b>. `:'')+(okSeguro?'Las respuestas se guardaron en Google Sheets.':'Se envió al Google Sheet (no se pudo confirmar la respuesta; verifica en la hoja).')+(descargar?'<br>El PDF se descargó.':''),
     [{t:'Nuevo checklist',c:'pri',fn:limpiarTodo},{t:'Cerrar',c:'sec'}]);
 }
 
-/* ---------- Imagen: mitad superior a la izquierda, mitad inferior a la derecha ---------- */
-async function descargarImagen(folio){
-  const form=$('form');
-  document.body.classList.add('capturing');
-  const vistaPrev=document.body.className; document.body.className='v-A capturing';
+/* ---------- PDF (2 hojas, carta) ---------- */
+const P1_SECC = ['Documental','Mtto Prev','Asientos','Iluminación','Seguridad'];
+const VERDE=[20,70,122], VERDE_CL=[227,237,249], ROJO=[198,40,40], GRIS=[90,98,110];
+
+function encabezadoPDF(doc,H,pag){
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFillColor(11,42,74); doc.rect(0,0,W,14,'F');
+  doc.setTextColor(255); doc.setFont('helvetica','bold'); doc.setFontSize(13);
+  doc.text('CHECKLIST AUDITORÍA DE TRANSPORTE',10,9);
+  doc.setFont('helvetica','bold'); doc.setFontSize(10);
+  doc.text('Folio: '+(H['Folio']||'—'),W-10,6.5,{align:'right'});
+  doc.setFont('helvetica','normal'); doc.setFontSize(8);
+  doc.text(`Unidad ${H['ID Unidad']||'—'} · ${H['Fecha revisión']||''} · Hoja ${pag} de 2`,W-10,11,{align:'right'});
+  doc.setTextColor(0);
+}
+function txtSN(v){ return v==='SI'?'Sí':v==='NO'?'No':''; }
+function filasSecciones(H,nombres){
+  const body=[];
+  SECCIONES.filter(s=>nombres.includes(s.n)).forEach(s=>{
+    body.push([{content:s.n.toUpperCase()+(s.llanta?'   (Crítico hasta 3 mm · Atención 3–5 mm · Bien +5 mm)':''),colSpan:5,styles:{fillColor:VERDE_CL,textColor:[11,42,74],fontStyle:'bold'}}]);
+    s.items.forEach(it=>{
+      const b=`${it.sec} | ${it.t}`;
+      let l1='',l2='',s1='',s2='';
+      if(it.L==='fecha'){ l2=H[`${b} | LIPU Fecha`]||''; }
+      else { l1=txtSN(H[`${b} | LIPU`]); l2 = it.L==='mm' ? mmTxt(H[`${b} | LIPU MM`]) : (H[`${b} | LIPU Obs`]||''); }
+      if(!it.S){ s2='No aplica'; }
+      else { s1=txtSN(H[`${b} | STELL`]); s2 = it.S==='mm' ? mmTxt(H[`${b} | STELL MM`]) : (H[`${b} | STELL Obs`]||''); }
+      body.push([(it.nuevo?'(Nuevo) ':'')+it.t,l1,l2,s1,s2]);
+    });
+  });
+  return body;
+}
+function mmTxt(v){ if(v===''||v==null) return ''; const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?String(v):`${n} mm · ${semaforo(n)}`; }
+function tablaPDF(doc,body,y){
+  doc.autoTable({
+    startY:y, margin:{left:10,right:10,top:18,bottom:7}, theme:'grid',
+    head:[['Punto','LIPU','Observaciones / MM LIPU','Stell./CTM','Observaciones / MM Stellantis']],
+    body, styles:{fontSize:6.8,cellPadding:0.55,minCellHeight:3.6,lineColor:[215,222,218],lineWidth:0.15,valign:'middle'},
+    headStyles:{fillColor:VERDE,textColor:255,fontSize:7,fontStyle:'bold'},
+    columnStyles:{0:{cellWidth:52},1:{cellWidth:13,halign:'center',fontStyle:'bold'},2:{cellWidth:58},3:{cellWidth:15,halign:'center',fontStyle:'bold'},4:{cellWidth:'auto'}},
+    didParseCell:d=>{
+      if(d.section!=='body') return;
+      const v=d.cell.raw;
+      if(v==='Sí') d.cell.styles.textColor=VERDE;
+      if(v==='No'){ d.cell.styles.textColor=255; d.cell.styles.fillColor=ROJO; }
+      if(typeof v==='string' && v.includes('Crítico')) d.cell.styles.textColor=ROJO;
+      if(v==='No aplica') d.cell.styles.textColor=[150,150,150];
+    }
+  });
+  return doc.lastAutoTable.finalY;
+}
+function bloqueTexto(doc,titulo,texto,y,W){
+  doc.setFillColor(...VERDE_CL); doc.rect(10,y,W-20,5,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(11,42,74); doc.text(titulo,12,y+3.5);
+  doc.setFont('helvetica','normal'); doc.setTextColor(0); doc.setFontSize(7.5);
+  const lineas=doc.splitTextToSize(texto||'—',W-24); doc.text(lineas,12,y+9);
+  return y+9+lineas.length*3.3+2;
+}
+async function generarPDF(H,img){
+  if(!window.jspdf){ modal('⚠️','No se pudo generar el PDF','No cargó la librería de PDF. Revisa tu conexión a internet.'); return; }
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'mm',format:'letter'});
+  const W=doc.internal.pageSize.getWidth();
+  /* ---- Hoja 1 ---- */
+  encabezadoPDF(doc,H,1);
+  doc.autoTable({
+    startY:17, margin:{left:10,right:10}, theme:'plain',
+    body:[['Planta',H['Planta']||'','Fecha revisión',H['Fecha revisión']||'','ID unidad',H['ID Unidad']||''],
+          ['Chofer',H['Chofer']||'','Placa',H['Placa']||'','Modelo',H['Modelo']||'']],
+    styles:{fontSize:7.5,cellPadding:0.9},
+    columnStyles:{0:{fontStyle:'bold',textColor:GRIS,cellWidth:16},2:{fontStyle:'bold',textColor:GRIS,cellWidth:22},4:{fontStyle:'bold',textColor:GRIS,cellWidth:16}}
+  });
+  let y=doc.lastAutoTable.finalY+1.5;
+  doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(11,42,74);
+  doc.text(`DIAGRAMA DE UNIDAD · Anomalías marcadas: ${H['Marcas diagrama (núm.)']||0} (detalle en hoja 2)`,10,y+2.5);
+  const iw=138, ih=iw*437/1208;
+  if(img){ try{ doc.addImage(img,'JPEG',(W-iw)/2,y+4,iw,ih); }catch(e){} }
+  doc.setDrawColor(215,222,218); doc.rect((W-iw)/2,y+4,iw,ih);
+  y=y+4+ih+3;
+  tablaPDF(doc,filasSecciones(H,P1_SECC),y);
+  /* ---- Hoja 2 ---- */
+  doc.addPage(); encabezadoPDF(doc,H,2);
+  y=tablaPDF(doc,filasSecciones(H,SECCIONES.map(s=>s.n).filter(n=>!P1_SECC.includes(n))),17)+3;
+  // Resumen
+  doc.autoTable({
+    startY:y, margin:{left:10,right:10}, theme:'grid',
+    head:[['Resumen','Sí cumple','No cumple','% Cumplimiento']],
+    body:[['LIPU',H['LIPU Sí cumple'],H['LIPU No cumple'],(H['% Cumplimiento LIPU']!==''&&H['% Cumplimiento LIPU']!=null)?H['% Cumplimiento LIPU']+'%':'—'],
+          ['Stellantis / CTM',H['STELL Sí cumple'],H['STELL No cumple'],(H['% Cumplimiento STELL']!==''&&H['% Cumplimiento STELL']!=null)?H['% Cumplimiento STELL']+'%':'—']],
+    styles:{fontSize:7.5,cellPadding:1,halign:'center'}, columnStyles:{0:{halign:'left',fontStyle:'bold'}},
+    headStyles:{fillColor:VERDE,textColor:255,fontSize:7.5}
+  });
+  y=doc.lastAutoTable.finalY+3;
+  const marcas=String(H['Marcas diagrama']||'').split(' | ').filter(Boolean).join('\n');
+  y=bloqueTexto(doc,'ANOMALÍAS MARCADAS EN EL DIAGRAMA',marcas||'Sin marcas',y,W);
+  y=bloqueTexto(doc,'OBSERVACIONES GENERALES',H['Observaciones generales'],y,W);
+  // Firmas
+  const H2=doc.internal.pageSize.getHeight();
+  let yf=Math.max(y+12,H2-26); if(yf+20>H2){ doc.addPage(); encabezadoPDF(doc,H,2); yf=40; }
+  const cw=(W-30)/2;
+  [[10,'AUDITOR LIPU',[H['Auditor LIPU'],H['Puesto auditor LIPU']&&('Puesto: '+H['Puesto auditor LIPU']),H['Tel auditor LIPU']&&('Tel: '+H['Tel auditor LIPU'])]],
+   [20+cw,'AUDITOR STELLANTIS / CTM',[H['Auditor Stellantis/CTM'],[H['Clave auditor Stellantis']&&('Clave: '+H['Clave auditor Stellantis']),H['Turno auditor Stellantis']&&('Turno: '+H['Turno auditor Stellantis'])].filter(Boolean).join('  ·  '),H['Tel auditor Stellantis']&&('Tel: '+H['Tel auditor Stellantis'])]]
+  ].forEach(([x,tit,lin])=>{
+    doc.setDrawColor(60); doc.line(x,yf,x+cw,yf);
+    doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(11,42,74); doc.text(tit,x+cw/2,yf+4,{align:'center'});
+    doc.setFont('helvetica','normal'); doc.setTextColor(0);
+    lin.filter(Boolean).forEach((l,i)=>doc.text(String(l),x+cw/2,yf+8+i*3.6,{align:'center'}));
+  });
+  const nom=`Checklist_${H['Folio']||'sin-folio'}_${H['ID Unidad']||'unidad'}_${H['Fecha revisión']||''}`.replace(/[^\w.\-]/g,'_')+'.pdf';
+  doc.save(nom);
+}
+function imagenBase(){ const m=MARCAS; MARCAS=[]; const u=imagenDiagrama(); MARCAS=m; return u; }
+
+/* ---------- Pestañas ---------- */
+document.querySelector('.tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.body.classList.toggle('modo-rep',b.dataset.tab==='rep');
+  if(b.dataset.tab==='rep') $('qUnidad').focus();
+});
+
+/* ---------- Reportes: buscar y descargar ---------- */
+let REGS=[];
+async function buscarReportes(){
+  if(!/^https:\/\/script\.google\.com\//.test(URL_SCRIPT)){ modal('⚙️','Falta configurar','Pega la URL de tu Web App en <b>URL_SCRIPT</b>.'); return; }
+  const q=$('qUnidad').value.trim();
+  $('resultados').innerHTML='<div class="vacio">Buscando…</div>';
   try{
-    const escala=1.5;
-    const canvas=await html2canvas(form,{scale:escala,backgroundColor:'#f1f4f2',useCORS:true,windowWidth:1180});
-    // buscar corte entre tarjetas cercano a la mitad
-    const top0=form.getBoundingClientRect().top;
-    const cortes=[...form.querySelectorAll(':scope > section.card, #secciones > section.card')].map(s=>(s.getBoundingClientRect().top-top0)*escala - 7*escala);
-    const mitad=canvas.height/2; let corte=mitad, mejor=1e9;
-    cortes.forEach(c=>{ if(c>0 && Math.abs(c-mitad)<mejor){ mejor=Math.abs(c-mitad); corte=c; } });
-    const W=canvas.width, H=Math.max(corte, canvas.height-corte), gap=30*escala;
-    const out=document.createElement('canvas'); out.width=W*2+gap; out.height=H;
-    const g=out.getContext('2d'); g.fillStyle='#f1f4f2'; g.fillRect(0,0,out.width,out.height);
-    g.drawImage(canvas,0,0,W,corte,0,0,W,corte);
-    g.drawImage(canvas,0,corte,W,canvas.height-corte,W+gap,0,W,canvas.height-corte);
-    const a=document.createElement('a');
-    a.download=`Checklist_${(folio||'sin-folio')}_${$('unidad').value.trim()||'unidad'}_${$('fecha').value}.png`.replace(/[^\w.\-]/g,'_');
-    a.href=out.toDataURL('image/png'); a.click();
-  } finally {
-    document.body.className=vistaPrev; document.body.classList.remove('capturing');
+    const r=await fetch(`${URL_SCRIPT}?accion=buscar&q=${encodeURIComponent(q)}`); const j=await r.json();
+    if(!j.ok) throw new Error(j.error);
+    REGS=j.registros||[];
+    if(!REGS.length){ $('resultados').innerHTML=`<div class="vacio">No hay registros${q?` para <b>${esc(q)}</b>`:''}.</div>`; return; }
+    $('resultados').innerHTML=`<div class="hint" style="margin-bottom:6px">${REGS.length} registro(s)${q?` para <b>${esc(q)}</b>`:' (más recientes)'}</div>
+    <table class="tbl"><thead><tr><th>Folio</th><th>Fecha</th><th>Unidad</th><th class="hm">Planta</th><th class="hm">Chofer</th><th class="hm">Auditor LIPU</th><th>% LIPU</th><th></th></tr></thead><tbody>
+    ${REGS.map((x,i)=>{ const p=parseFloat(x.pct); const c=isNaN(p)?'':p>=90?'ok':p>=75?'med':'mal';
+      return `<tr><td><b>${esc(x.folio)}</b></td><td>${esc(x.fecha)}</td><td>${esc(x.unidad)}${x.placa?`<div class="hint">${esc(x.placa)}</div>`:''}</td><td class="hm">${esc(x.planta)}</td><td class="hm">${esc(x.chofer)}</td><td class="hm">${esc(x.auditor)}</td>
+      <td>${isNaN(p)?'—':`<span class="pill ${c}">${p}%</span>`}${+x.no?`<div class="hint" style="color:var(--rojo)">${esc(x.no)} no cumple</div>`:''}</td>
+      <td><button class="btn sec" style="padding:7px 12px" data-pdf="${i}" type="button">⬇ PDF</button></td></tr>`;}).join('')}
+    </tbody></table>`;
+  }catch(err){
+    $('resultados').innerHTML=`<div class="vacio">No se pudo consultar el Sheet (${esc(err.message||err)}). Verifica que la Web App esté implementada con la versión nueva.</div>`;
   }
 }
+$('btnBuscar').onclick=buscarReportes;
+$('qUnidad').addEventListener('keydown',e=>{ if(e.key==='Enter') buscarReportes(); });
+$('resultados').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-pdf]'); if(!b) return;
+  const reg=REGS[+b.dataset.pdf]; const t=b.textContent; b.disabled=true; b.textContent='Generando…';
+  try{
+    const r=await fetch(`${URL_SCRIPT}?accion=registro&folio=${encodeURIComponent(reg.folio)}`); const j=await r.json();
+    if(!j.ok) throw new Error(j.error);
+    await generarPDF(j.registro, j.img || imagenBase());
+  }catch(err){ modal('❌','No se pudo descargar',esc(err.message||err)); }
+  b.disabled=false; b.textContent=t;
+});
 
 $('btnReg').onclick=()=>enviar(false);
 $('btnRegDesc').onclick=()=>enviar(true);
